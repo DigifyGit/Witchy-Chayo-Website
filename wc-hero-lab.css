@@ -1,0 +1,91 @@
+/* Hero LAB: title/portrait layout variants for V4. Desktop only (>=1024px). Phones/tablets keep the V4 layout.
+   Selected with ?v=a|b|c|d on hero-lab.html. Same fonts, same palette as V4. */
+@keyframes wc-lab-rise{from{opacity:0;translate:0 42px}to{opacity:1;translate:0 0}}
+@keyframes wc-lab-spin{to{rotate:360deg}}
+
+@media (min-width:1024px){
+
+/* ---------- shared: portrait to the right, title stacked on the left ---------- */
+html[data-hv=a] #home.artist-hero-v2 .wc-name,
+html[data-hv=c] #home.artist-hero-v2 .wc-name,
+html[data-hv=d] #home.artist-hero-v2 .wc-name{
+  display:block!important;width:fit-content!important;max-width:none!important;margin:0 0 clamp(18px,2.2vw,34px)!important;padding:0!important;gap:0!important;
+  font-size:clamp(78px,10.2vw,190px)!important;line-height:.86!important;text-align:left!important;position:relative;z-index:6;
+}
+html[data-hv=a] #home.artist-hero-v2 .wc-name:before,
+html[data-hv=c] #home.artist-hero-v2 .wc-name:before,
+html[data-hv=d] #home.artist-hero-v2 .wc-name:before{display:none!important}
+html[data-hv=a] #home.artist-hero-v2 .wc-name>div,
+html[data-hv=c] #home.artist-hero-v2 .wc-name>div,
+html[data-hv=d] #home.artist-hero-v2 .wc-name>div{
+  display:block;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;min-width:0!important;left:0!important;
+  font-size:1em!important;white-space:nowrap;animation:wc-lab-rise 1s cubic-bezier(.2,.7,.2,1) both!important}
+html[data-hv=a] #home.artist-hero-v2 .wc-name>div:last-child,
+html[data-hv=c] #home.artist-hero-v2 .wc-name>div:last-child,
+html[data-hv=d] #home.artist-hero-v2 .wc-name>div:last-child{animation-delay:.14s!important}
+
+html[data-hv=a] .wc-portrait-wrap,
+html[data-hv=c] .wc-portrait-wrap,
+html[data-hv=d] .wc-portrait-wrap{justify-content:flex-end!important;padding-left:0!important;padding-right:clamp(24px,4.4vw,96px)!important}
+html[data-hv=a] .wc-portrait-wrap>div,
+html[data-hv=c] .wc-portrait-wrap>div,
+html[data-hv=d] .wc-portrait-wrap>div{left:0!important;max-width:none!important;width:min(42vw,calc((min(100vh,760px) - 70px)*.758))!important}
+
+/* CTA row sits side by side under the line */
+html[data-hv] .wc-cta{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;max-width:none!important;gap:1.2rem 1.6rem!important}
+
+/* next-gathering card: bottom-left, away from the portrait */
+html[data-hv=a] .wc-next,
+html[data-hv=c] .wc-next,
+html[data-hv=d] .wc-next{left:var(--wc-pad,clamp(28px,5.6vw,110px))!important;right:auto!important;bottom:clamp(18px,4vh,44px)!important;top:auto!important}
+
+/* scroll hint under the portrait, right side */
+html[data-hv=a] .wc-hint--hero,
+html[data-hv=c] .wc-hint--hero,
+html[data-hv=d] .wc-hint--hero{position:absolute!important;left:auto!important;right:clamp(24px,4.4vw,96px)!important;bottom:.4rem!important;transform:none!important;margin:0!important;width:min(42vw,calc((min(100vh,760px) - 70px)*.758))}
+
+/* ---------- C: second word as outline, indented ---------- */
+html[data-hv=c] #home.artist-hero-v2 .wc-name>div:last-child{
+  padding-left:.55em;background:none!important;-webkit-text-fill-color:transparent!important;color:transparent!important;
+  -webkit-text-stroke:clamp(1.2px,.16vw,2.4px) #B895D6}
+html[data-hv=c] .hero-eyebrow{display:flex;align-items:center;gap:1.4rem}
+html[data-hv=c] .hero-eyebrow:after{content:"";flex:0 0 clamp(40px,6vw,110px);height:1px;background:linear-gradient(90deg,#B895D6,transparent)}
+
+/* ---------- D: orbit ring around the portrait ---------- */
+html[data-hv=d] .wc-ring{position:absolute;left:50%;top:46%;width:124%;max-width:none;height:auto;aspect-ratio:1;translate:-50% -50%;z-index:0;overflow:visible;
+  pointer-events:none;animation:wc-lab-spin 70s linear infinite;
+  fill:rgba(226,213,238,.62);font:600 15px "Work Sans",sans-serif;letter-spacing:.26em;text-transform:uppercase}
+html[data-hv=d] .wc-ring-hair{position:absolute;left:50%;top:46%;width:110%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(184,149,214,.22);pointer-events:none;z-index:0}
+
+/* ---------- B: vertical name rail on the left ---------- */
+html[data-hv=b]{--rail:min(10.4vw,calc((min(100vh,760px) - 150px)/4.35))}
+html[data-hv=b] #home.artist-hero-v2 .wc-name{
+  position:absolute!important;left:clamp(16px,2.6vw,56px)!important;top:50%!important;translate:0 -46%;rotate:180deg;
+  display:flex!important;flex-direction:column;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;gap:.02em!important;
+  writing-mode:vertical-rl;font-size:var(--rail)!important;line-height:.9!important;z-index:6}
+html[data-hv=b] #home.artist-hero-v2 .wc-name:before{display:none!important}
+html[data-hv=b] #home.artist-hero-v2 .wc-name>div{
+  display:block;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;min-width:0!important;left:0!important;
+  font-size:1em!important;white-space:nowrap;animation:wc-lab-rise 1s cubic-bezier(.2,.7,.2,1) both!important}
+html[data-hv=b] #home.artist-hero-v2 .wc-name>div:last-child{animation-delay:.14s!important}
+html[data-hv=b] .wc-portrait-wrap{justify-content:flex-end!important;padding-left:0!important;padding-right:clamp(24px,4.4vw,96px)!important}
+html[data-hv=b] .wc-portrait-wrap>div{left:0!important;max-width:none!important;width:min(40vw,calc((min(100vh,760px) - 70px)*.758))!important}
+html[data-hv=b] .intro-section-block>.w-full{padding-left:max(0px,calc(var(--rail)*1.95 + clamp(16px,2.6vw,56px) + clamp(20px,3vw,60px) - 5.6vw))}
+html[data-hv=b] .wc-next{left:calc(var(--rail)*1.95 + clamp(16px,2.6vw,56px) + clamp(20px,3vw,60px) + var(--wc-pad,0px))!important;right:auto!important;bottom:clamp(18px,4vh,44px)!important;top:auto!important}
+html[data-hv=b] .wc-hint--hero{position:absolute!important;left:auto!important;right:clamp(24px,4.4vw,96px)!important;bottom:.4rem!important;transform:none!important;margin:0!important;width:min(40vw,calc((min(100vh,760px) - 70px)*.758))}
+html[data-hv=b] .hero-line-wrap{max-width:32rem}
+}
+
+@media (prefers-reduced-motion:reduce){html[data-hv=d] .wc-ring{animation:none!important}}
+/* ---------- next-gathering: compact editorial strip in the text column (all variants) ---------- */
+@media (min-width:1024px){
+html[data-hv] .wc-next{position:relative!important;z-index:9!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"k k" "d t" "d p";column-gap:clamp(14px,1.4vw,24px);row-gap:2px;align-items:center;
+  width:fit-content;max-width:min(34rem,100%);margin:clamp(20px,3vh,34px) 0 0!important;padding:14px 0 0!important;
+  border:0!important;border-top:1px solid rgba(184,149,214,.28)!important;border-radius:0!important;background:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html[data-hv] .wc-next .wc-next-k{grid-area:k;margin:0 0 4px!important}
+html[data-hv] .wc-next .wc-next-d{grid-area:d;margin:0!important;white-space:nowrap}
+html[data-hv] .wc-next .wc-next-t{grid-area:t;margin:0!important;font-size:1.05em!important;line-height:1.25!important}
+html[data-hv] .wc-next .wc-next-p{grid-area:p;margin:0!important}
+}

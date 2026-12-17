@@ -1,0 +1,10 @@
+{
+  "name": "Witchy Chayo",
+  "short_name": "Witchy Chayo",
+  "description": "Music, live performance and booking information for Witchy Chayo.",
+  "theme_color": "#160f25",
+  "background_color": "#0a0521",
+  "start_url": ".",
+  "scope": ".",
+  "display": "browser"
+}
